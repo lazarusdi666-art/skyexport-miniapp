@@ -675,7 +675,7 @@ function calcSkyOwn(price, cc, hp, madeStr, cityName) {
     localCosts = SET.krCosts;
     localLabel = "Расходы по Корее (2 осмотра, снятие с учёта, документы, паром до Владивостока)";
     broker = SET.krBroker;
-    company = SET.krCompany + (SET.partnerMarkup || 0);
+    company = SET.krCompany;
   } else if (calcCountry === "china") {
     payRate = R.cny * (1 + SET.cnRateMarkup / 100);
     cbrCur = R.cny;
@@ -683,7 +683,7 @@ function calcSkyOwn(price, cc, hp, madeStr, cityName) {
     localCosts = SET.cnCosts;
     localLabel = "Расходы в Китае (осмотр, экспорт, доставка до границы)";
     broker = SET.cnBroker;
-    company = (SET.partnerMarkup || 0);
+    company = 0;
   } else {
     payRate = SET.jpRate / 100;
     cbrCur = R.jpy1 || 0.56;
@@ -692,7 +692,7 @@ function calcSkyOwn(price, cc, hp, madeStr, cityName) {
     localCosts = SET.jpCosts + comCur;
     localLabel = "Расходы по Японии + фрахт";
     broker = SET.jpBroker;
-    company = SET.jpCompany + (SET.partnerMarkup || 0);
+    company = SET.jpCompany;
   }
 
   const customsRub = price * cbrCur;
@@ -740,9 +740,11 @@ function calcSkyOwn(price, cc, hp, madeStr, cityName) {
     ["Таможенная пошлина", dutyRub, `${fmt(dutyEur)} € (${dutyNote})`],
     ["Таможенный сбор", feeRub, "Ставка 2026 по таможенной стоимости"],
     ["Утилизационный сбор", utilRub, utilNote, !utilPref],
-    ["Оформление во Владивостоке", broker, "Брокер, СВХ, лаборатория, СБКТС и ЭПТС"],
-    ["Подбор, осмотр и сопровождение", company, "Полная проверка авто, фото/видеоотчёты, договор"]
+    ["Оформление во Владивостоке", broker, "Брокер, СВХ, лаборатория, СБКТС и ЭПТС"]
   );
+  if (company > 0) rows.push(["Подбор и проверка авто (Sky Export)", company, "Полная проверка авто, фото/видеоотчёты, договор"]);
+  const partnerFee = SET.partnerMarkup || 0;
+  if (partnerFee > 0) rows.push(["Персональное агентское сопровождение", partnerFee, "Персональный менеджер, контроль оплаты и ведение сделки"]);
   if (h && h.cost) rows.push([`Автовоз Владивосток → ${city[0]}`, h.cost, `≈ ${fmt(h.km)} км, в пути ~${h.days} дн.`]);
 
   const total = rows.reduce((s, r) => s + r[1], 0);
