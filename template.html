@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SKY EXPORT · Авто из Кореи и Китая под ключ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+/* Мини-приложение SKY EXPORT (партнёрская витрина).
+   Каталог из канала @skyexport, официальный калькулятор Корея / Китай / Япония (ставки 2026),
+   подбор, сравнение, этапы сделки, кабинет партнёра и генератор объявлений Авито/Дром. */
+:root{
+  --stage:#dde4ef; --bg:#f2f5fa; --surface:#ffffff; --navy:#02234f; --ink:#0b1b33; --muted:#5e6b80; --line:#dce3ee;
+  --accent:#02234f; --fill:#ff8629; --fill-ink:#02234f; --accent-soft:#e8eef8;
+  --good:#13724a; --good-soft:#dff3e8; --warn:#9a4a06; --warn-soft:#fff0e0; --bad:#b4261b; --bad-soft:#fce6e3;
+  --plate:#ffffff; --plate-ink:#0b1b33;
+  --display:"Oswald","Arial Narrow",system-ui,sans-serif; --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --stage:#030812; --bg:#071120; --surface:#0e1c33; --navy:#02234f; --ink:#eef3fb; --muted:#93a5c4; --line:#1d3152;
+  --accent:#ff8629; --fill:#ff8629; --fill-ink:#071120; --accent-soft:#172947;
+  --good:#5fd39a; --good-soft:#113325; --warn:#ffb26b; --warn-soft:#382410; --bad:#ff8a7e; --bad-soft:#3b1a17; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --stage:#030812; --bg:#071120; --surface:#0e1c33; --navy:#02234f; --ink:#eef3fb; --muted:#93a5c4; --line:#1d3152;
+  --accent:#ff8629; --fill:#ff8629; --fill-ink:#071120; --accent-soft:#172947;
+  --good:#5fd39a; --good-soft:#113325; --warn:#ffb26b; --warn-soft:#382410; --bad:#ff8a7e; --bad-soft:#3b1a17; color-scheme:dark }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--stage);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;display:grid;place-items:center;
+  padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.card:focus-visible{outline:2px solid var(--fill);outline-offset:2px}
+.phone{position:relative;width:min(100%,calc((100dvh - 32px) * 9 / 16));aspect-ratio:9/16;max-height:calc(100dvh - 32px);max-width:100%;container-type:inline-size;
+  background:var(--bg);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(2,18,45,.32),0 0 0 1px var(--line)}
+@media (max-width:560px){ body{display:block;padding:0} .phone{width:100%;height:100%;aspect-ratio:auto;max-height:none;border-radius:0;box-shadow:none} }
+body.tg{display:block;padding:0} body.tg .phone{width:100%;height:100%;aspect-ratio:auto;max-height:none;border-radius:0;box-shadow:none}
+
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:11px 10px;background:var(--navy);color:#fff;flex:none;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-24px;bottom:0;width:110px;height:4px;background:var(--fill)}
+.logo{display:flex;align-items:center;gap:9px;font:700 16px var(--display);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.logo svg{width:34px;height:22px;flex:none}
+.logo b{color:var(--fill)}
+.top-r{display:flex;align-items:center;gap:8px;min-width:0}
+.top small{font-size:12px;color:#c3d2ea;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theme-btn{width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:13px;flex:none}
+.test{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--accent-soft);font-size:12px;padding-block:7px;flex:none;border-bottom:1px solid var(--line)}
+.test a{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
+
+.views{position:relative;flex:1;min-height:0}
+.view{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding-block:16px 24px}
+.tabs{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{border:none;background:none;padding:8px 2px 9px;display:grid;justify-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;min-height:54px;position:relative}
+.tabs svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected="true"]{color:var(--fill)}
+.tabs .badge{position:absolute;top:5px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:8px;background:var(--fill);color:var(--fill-ink);font:700 10px/16px var(--body);padding:0 4px}
+
+h1,h2,h3{margin:0;text-wrap:balance}
+.eyebrow{font:700 11.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--fill)}
+.muted{color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+.sec-h{display:grid;gap:5px;margin-bottom:14px}
+.sec-h h2{font-family:var(--display);font-weight:600;font-size:26px;line-height:1.1}
+.stack{display:grid;gap:12px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 16px;font:700 14.5px var(--body);border:1px solid transparent;cursor:pointer;text-decoration:none;min-height:46px}
+.btn.pri{background:var(--fill);color:var(--fill-ink)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.sec{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.full{width:100%}
+.btn.sm{min-height:38px;padding:8px 12px;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.msg{background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:11px 13px;font-size:13px;display:grid;gap:3px;max-width:98%;box-shadow:0 6px 18px rgba(2,20,45,.08)}
+.msg .from{font-size:11.5px;font-weight:700;color:var(--fill)}
+.msg time{font-size:11px;color:var(--muted);justify-self:end}
+.toast{position:absolute;left:50%;bottom:70px;transform:translate(-50%,20px);background:var(--navy);color:#fff;border:1px solid rgba(255,134,41,.4);font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* номерной знак */
+.plate{display:inline-flex;align-items:stretch;border:2px solid var(--plate-ink);border-radius:6px;background:var(--plate);color:var(--plate-ink);overflow:hidden;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plate b{font:600 19px/1 var(--display);padding:6px 8px 5px;letter-spacing:.02em}
+.plate small{border-left:2px solid var(--plate-ink);display:grid;place-items:center;align-content:center;padding:2px 5px;font:600 10px/1.05 var(--display);text-align:center}
+.plate small em{font-style:normal;font-size:7.5px;letter-spacing:.06em}
+.plate.lg b{font-size:26px;padding:8px 10px 7px}
+
+/* каталог */
+.filters{position:sticky;top:-16px;z-index:4;background:var(--bg);margin-top:-16px;padding-top:14px;padding-bottom:10px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:34px}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--fill);color:var(--fill-ink);border-color:var(--fill)}
+.range{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.range input{width:100%;accent-color:var(--fill);min-width:0}
+.range output{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;min-width:10ch;text-align:right}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.tog{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13.5px}
+.tog input{accent-color:var(--fill);width:17px;height:17px}
+.cityrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.citysel,.sel{font-size:14.5px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;min-width:0;color:var(--ink)}
+.fbtn{display:flex;gap:8px;align-items:center}
+.fbtn .sel{width:auto;flex:1}
+.fpanel{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.fpanel[hidden]{display:none}
+.filters.open{position:static;margin-top:0;padding-top:0}
+.lbl2{font-size:12px;color:var(--muted);margin-bottom:5px}
+.list{display:grid;gap:14px;margin-top:14px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;text-align:left;cursor:pointer;width:100%}
+.card.sold{opacity:.55}
+.ph{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--line);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tags{position:absolute;left:10px;top:10px;right:52px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:7px;background:var(--surface);color:var(--ink)}
+.tag.good{background:var(--good-soft);color:var(--good)} .tag.warn{background:var(--warn-soft);color:var(--warn)} .tag.acc{background:var(--fill);color:var(--fill-ink)} .tag.bad{background:var(--bad-soft);color:var(--bad)}
+.heart{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(2,25,60,.62);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:2}
+.heart svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2}
+.heart[aria-pressed="true"]{color:var(--fill)} .heart[aria-pressed="true"] svg{fill:currentColor}
+.cnt{position:absolute;right:10px;bottom:10px;font-size:11.5px;font-weight:700;background:rgba(2,25,60,.7);color:#fff;border-radius:7px;padding:3px 7px}
+.cb{padding:11px 13px 13px;display:grid;gap:8px}
+.cb h3{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:.01em}
+.cb .trim{font-size:13px;color:var(--muted);margin-top:-6px}
+.specs{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px;font-weight:600}
+.pr{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.pr .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.pr .mo{font-size:12px;color:var(--muted);text-align:right}
+.pr .mo b{display:block;color:var(--ink);font-size:13.5px;white-space:nowrap}
+.via{font-size:12px;color:var(--muted);margin-top:6px}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+
+/* сделка и кейсы */
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.hero div{background:var(--navy);color:#fff;border-radius:14px;padding:12px;display:grid;gap:2px}
+.hero b{font:700 24px/1.1 var(--display);color:var(--fill)}
+.hero span{font-size:12px;color:#c9d6eb}
+.case{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}
+.case b{font-size:14.5px} .case span{font-size:12.5px;color:var(--muted)} .case .plate{grid-row:1/3;grid-column:2}
+.case a{color:var(--fill);font-size:12px;font-weight:600;text-decoration:none}
+.deal-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:st}
+.deal-steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 12px;font-size:13.5px}
+.deal-steps li::before{counter-increment:st;content:counter(st);width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--fill);display:grid;place-items:center;font:700 13px var(--display)}
+.deal-steps li b{display:block;font-size:14px}
+
+/* калькулятор сегменты */
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.seg3{grid-template-columns:repeat(3,1fr)}
+.seg button{min-height:42px;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;font:inherit;font-weight:600;font-size:13.5px;color:var(--ink);cursor:pointer;padding:4px 6px;line-height:1.15}
+.seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme="dark"] .seg button[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:var(--fill-ink)}
+.seg button small{display:block;font-size:11px;font-weight:600;color:var(--fill);margin-top:2px}
+:root[data-theme="dark"] .seg button[aria-pressed="true"] small{color:var(--fill-ink)}
+
+/* лист машины */
+.scrim{position:absolute;inset:0;background:rgba(2,12,28,.62);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:94%;z-index:21;background:var(--bg);border-radius:22px 22px 0 0;overflow-y:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
+.sheet.on{transform:none}
+.sheet .grab{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:8px 8px 0;height:0}
+.sheet .x{width:40px;height:40px;border-radius:50%;border:none;background:var(--surface);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);color:var(--ink)}
+.gal{position:relative}
+.gal .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3;background:var(--line)}
+.gal .strip::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.gal .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.gal .dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.55)}
+.gal .dots i.on{width:16px;background:var(--fill)}
+.sb{display:grid;gap:14px;padding-top:14px}
+.sb h2{font:600 28px/1.08 var(--display)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.feats{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:13.5px}
+.feats li{display:flex;gap:8px;align-items:baseline}
+.feats li::before{content:"✓";color:var(--good);font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:0;font-size:13.5px}
+.facts div{min-width:0} .facts dt{color:var(--muted);font-size:12px} .facts dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.age{border-radius:12px;padding:10px 12px;font-size:13.5px}
+.age.good{background:var(--good-soft);color:var(--good)} .age.warn{background:var(--warn-soft);color:var(--warn)} .age.bad{background:var(--bad-soft);color:var(--bad)}
+.h3{font:600 19px/1.2 var(--display);letter-spacing:.01em;margin-top:6px}
+.brk{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:4px 14px 14px}
+.brk .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.brk .r b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.brk .r small{grid-column:1/-1;color:var(--muted);font-size:12px;line-height:1.35}
+.brk .r.hot b{color:var(--bad)}
+.brk .sum{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;flex-wrap:wrap;font-weight:700}
+.tl{list-style:none;margin:0;padding:4px 14px 8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;display:grid}
+.tl li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.tl li:last-child{border-bottom:none}
+.tl li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--fill);margin-top:5px;box-sizing:border-box}
+.tl li.fin::before{background:var(--fill);border-color:var(--fill)}
+.tl small{color:var(--muted);font-size:12px;white-space:nowrap}
+.tl li.fin b{font-size:15px}
+.loan{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.loan .big{font:700 26px/1 var(--display);color:var(--accent)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form label{display:grid;gap:4px;font-size:12.5px;color:var(--muted);min-width:0}
+.form input,.form select,.form textarea{font-size:15px;font-weight:500;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;min-width:0;color:var(--ink)}
+.form textarea{min-height:70px;resize:vertical}
+.form .wide{grid-column:1/-1}
+.sent{display:grid;gap:8px}
+.okbox{display:grid;gap:10px;background:var(--good-soft);color:var(--ink);border:1px solid var(--good);border-radius:14px;padding:13px 14px;font-size:14px}
+.okbox > b{color:var(--good);font-size:16px}
+.steps{margin:0;padding-left:20px;display:grid;gap:5px}
+.msg span{user-select:text;-webkit-user-select:text}
+.src{font-size:12.5px;color:var(--muted)} .src a{color:var(--fill);font-weight:600;text-decoration:none}
+
+/* сравнение */
+.cmpw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.cmpt{border-collapse:collapse;width:100%;min-width:420px;font-size:13px}
+.cmpt th,.cmpt td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmpt th{color:var(--muted);font-weight:600;font-size:12px;white-space:nowrap;position:sticky;left:0;background:var(--surface)}
+.cmpt img{width:110px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+.cmpt td.best{color:var(--good);font-weight:700}
+
+/* кабинет партнёра */
+.adm h3{font:600 18px var(--display);margin-bottom:6px}
+.adm ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:13.5px}
+.sold-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.adbox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12.5px;white-space:pre-wrap;user-select:text;-webkit-user-select:text;max-height:220px;overflow-y:auto}
+@media (prefers-reduced-motion:reduce){.sheet,.scrim,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="phone" id="app">
+  <div class="top gut">
+    <div class="logo">
+      <svg viewBox="0 0 64 40" aria-hidden="true">
+        <path d="M2 8h24l-3 5H8zm5 9h19l-3 5H11zm6 9h13l-2 5H15z" fill="#fff"/>
+        <path d="M22 25c0 4 4 6 9 6h6l2-5h-7c-2 0-3-1-3-2z" fill="none" stroke="#ff8629" stroke-width="2.5"/>
+        <path d="M36 9h10l-1.5 4h-5.5l-1 4h6l-1.5 4h-6l-1 4h6.5l-1.5 4H30z" fill="#fff"/>
+        <path d="M48 9h13l-1.5 4H52l-1 3.5h7l-1.5 4h-7l-1 4.5h8l-1.5 4H42z" fill="none" stroke="#ff8629" stroke-width="2"/>
+      </svg>
+      <span>SKY <b>EXPORT</b></span>
+    </div>
+    <div class="top-r">
+      <small id="topnote">Каталог</small>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Сменить тему">☾</button>
+    </div>
+  </div>
+  <div class="test gut" id="testbar"><span id="partnerBadge">Режим партнёра · наценка +20 000 ₽</span><a href="#admin">Кабинет / Авито →</a></div>
+
+  <div class="views">
+    <!-- Каталог -->
+    <section class="view gut" id="v-catalog" aria-label="Каталог">
+      <div class="filters">
+        <label class="cityrow" id="cityRow">Ваш город</label>
+        <div class="chips" id="chips" role="group" aria-label="Кузов"></div>
+        <label class="range" for="budget">До <input type="range" id="budget" min="0" max="7" step="1"><output id="bout"></output></label>
+        <div class="fbtn"><button class="btn sec sm" type="button" id="fToggle" aria-expanded="false">Фильтры</button><select class="sel" id="sort" aria-label="Сортировка">
+          <option value="price">Сначала дешевле</option><option value="-price">Сначала дороже</option><option value="year">Сначала новее</option><option value="km">Меньше пробег</option><option value="days">Быстрее приедет</option></select></div>
+        <div class="fpanel" id="fpanel" hidden>
+          <div><div class="lbl2">Марка</div><div class="chips wrap" id="fBrand"></div></div>
+          <div><div class="lbl2">Откуда</div><div class="chips wrap" id="fFrom"></div></div>
+          <div><div class="lbl2">Двигатель</div><div class="chips wrap" id="fFuel"></div></div>
+          <div class="form">
+            <label>Год от <select id="fYear"></select></label>
+            <label>Пробег до <select id="fKm"><option value="">любой</option><option value="35000">35 000 км</option><option value="55000">55 000 км</option><option value="75000">75 000 км</option><option value="100000">100 000 км</option></select></label>
+          </div>
+          <label class="tog"><input type="checkbox" id="fAwd"> Только полный привод 4WD</label>
+          <label class="tog"><input type="checkbox" id="lgota"> До 160 л.с. — льготный утильсбор</label>
+          <label class="tog"><input type="checkbox" id="fSold"> Показывать проданные</label>
+          <button class="btn sec sm" type="button" id="fReset">Сбросить фильтры</button>
+        </div>
+        <div class="frow"><span class="muted" id="count"></span><span class="muted" id="activeF"></span></div>
+      </div>
+      <div class="list" id="list"></div>
+      <div class="panel" style="margin-top:14px;display:grid;gap:8px">
+        <b>Не нашли нужную модель или комплектацию?</b>
+        <span class="muted" style="font-size:13.5px">Проверим живые лоты на корейском Encar и в Китае под ваш бюджет — бесплатно сделаем расчёт и покажем варианты с чистой историей.</span>
+        <button class="btn pri" type="button" data-go="pick">Подобрать авто с Encar / Китая</button>
+      </div>
+      <p class="note" style="margin-top:14px" id="catNote"></p>
+    </section>
+
+    <!-- Подбор -->
+    <section class="view gut" id="v-pick" aria-label="Подбор под запрос" hidden>
+      <div class="sec-h"><div class="eyebrow">Анкета подбора · Sky Export</div><h2>Подберём авто на Encar или в Китае</h2><p class="note">Укажите ключевые параметры — проверим реальный рынок, страховую историю и посчитаем под ключ в вашем городе.</p></div>
+      <div class="stack">
+        <div class="panel"><div class="form">
+          <label>Бюджет от, ₽ <select id="p_from"></select></label>
+          <label>до, ₽ <select id="p_to"></select></label>
+          <label class="wide">Город доставки <span id="p_city"></span></label>
+          <div class="wide"><div class="lbl2">Кузов</div><div class="chips wrap" id="p_body"></div></div>
+          <label>Двигатель <select id="p_fuel"><option value="">не важно</option><option value="Бензин">Бензин</option><option value="Дизель">Дизель</option><option value="Гибрид">Гибрид</option></select></label>
+          <label>Привод <select id="p_drive"><option value="">любой</option><option value="Полный 4WD">Полный 4WD</option><option value="Передний">Передний</option></select></label>
+          <label>Пробег до <select id="p_km"><option value="">не важно</option><option value="до 30 000 км">до 30 000 км</option><option value="до 60 000 км">до 60 000 км</option><option value="до 90 000 км">до 90 000 км</option></select></label>
+          <label>Когда нужна <select id="p_when"><option>Как можно скорее</option><option>В течение 1–2 месяцев</option><option>Не спешу, ищу идеал</option></select></label>
+          <label class="wide">Модель и пожелания (цвет, салон, чем готовы уступить) <textarea id="p_wish" placeholder="Например: Kia K5 или Hyundai Sonata до 160 л.с., 2021–2023, чёрный или белый кузов, светлый салон, панорама желательна"></textarea></label>
+        </div></div>
+        <div class="panel" id="p_match" style="display:grid;gap:8px"></div>
+        <div id="p_lead"></div>
+      </div>
+    </section>
+
+    <!-- Избранное -->
+    <section class="view gut" id="v-fav" aria-label="Избранное" hidden>
+      <div class="sec-h"><div class="eyebrow">Избранное</div><h2>Сохранённые машины</h2><p class="note">Отметьте до трёх автомобилей галочкой «Сравнить» — сравним цену, пробег, сроки и утильсбор.</p></div>
+      <div class="stack" id="favList"></div>
+      <div id="cmpOut" style="margin-top:14px"></div>
+    </section>
+
+    <!-- Калькулятор (Корея / Китай / Япония по ставкам Sky Export 2026) -->
+    <section class="view gut" id="v-calc" aria-label="Калькулятор под ключ" hidden>
+      <div class="sec-h"><div class="eyebrow">Калькулятор Sky Export · 2026</div><h2>Посчитать свою машину под ключ</h2><p class="note">Официальная формула расчёта из Кореи (Encar), Китая и Японии: расходы на выкуп, паром, пошлина, утильсбор 2026, брокер и автовоз.</p></div>
+      <div class="stack">
+        <div class="panel"><div class="stack">
+          <div>
+            <div class="lbl2">Откуда везём</div>
+            <div class="seg seg3" id="c_country">
+              <button type="button" data-c="korea" aria-pressed="true">🇰🇷 Корея<small>Encar</small></button>
+              <button type="button" data-c="china" aria-pressed="false">🇨🇳 Китай<small>Che168</small></button>
+              <button type="button" data-c="japan" aria-pressed="false">🇯🇵 Япония<small>Аукционы</small></button>
+            </div>
+          </div>
+          <div>
+            <div class="lbl2">Возраст автомобиля на дату растаможки</div>
+            <div class="seg seg3" id="c_age">
+              <button type="button" data-a="new" aria-pressed="false">Менее 3 лет</button>
+              <button type="button" data-a="mid" aria-pressed="true">3–5 лет<small>проходной</small></button>
+              <button type="button" data-a="old" aria-pressed="false">Более 5 лет</button>
+            </div>
+          </div>
+          <div>
+            <div class="lbl2">Силовая установка (влияет на порог льготного утиля)</div>
+            <div class="seg" id="c_eng">
+              <button type="button" data-e="ice" aria-pressed="true">ДВС / паралл. гибрид<small>льгота ≤160 л.с.</small></button>
+              <button type="button" data-e="seq" aria-pressed="false">Электро / посл. гибрид<small>льгота ≤80 л.с.</small></button>
+            </div>
+          </div>
+          <div class="form">
+            <label class="wide" for="o_url">Ссылка на лот (Encar / Che168 / аукцион) <input id="o_url" type="url" inputmode="url" placeholder="https://www.encar.com/…"></label>
+            <label for="o_price"><span id="o_price_lbl">Цена в Корее, ₩</span> <input id="o_price" inputmode="numeric" value="25 000 000"></label>
+            <label for="o_date">Дата выпуска (проверка проходного) <input id="o_date" type="month" value="2022-09"></label>
+            <label for="o_cc">Объём, см³ <input id="o_cc" type="number" inputmode="numeric" min="0" step="1" value="1999"></label>
+            <label for="o_hp">Мощность, л.с. <input id="o_hp" type="number" inputmode="numeric" min="0" step="1" value="160"></label>
+            <label class="wide" for="o_city">Город получения <select id="o_city"></select></label>
+          </div>
+          <p class="note" id="calcRatesLine">Загружаем актуальные курсы…</p>
+        </div></div>
+        <div id="ownOut" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- Сделка и кейсы -->
+    <section class="view gut" id="v-cases" aria-label="Сделка и кейсы" hidden>
+      <div class="sec-h"><div class="eyebrow">Опыт и гарантии</div><h2>Как проходит сделка и наши кейсы</h2></div>
+      <div class="hero">
+        <div><b>2 000 000 ₩</b><span>фикс. расходы по Корее с паромом</span></div>
+        <div><b>2–3 недели</b><span>срок от выкупа до выдачи во Владивостоке</span></div>
+      </div>
+
+      <div class="stack">
+        <div class="panel" style="display:grid;gap:8px">
+          <b>Депозит и защита клиента</b>
+          <p class="note" style="font-size:13.5px">Стандартный возвратный депозит перед выездным осмотром — <b>100 000 ₽</b> по официальному договору. Если передумали <b>до первого осмотра</b> — возвращаем 100%. Невозвратный залог дилеру в Корее вносится только после вашего письменного согласия по фото- и видеоотчёту.</p>
+        </div>
+
+        <div>
+          <div class="h3" style="margin-bottom:8px">Путь автомобиля по шагам</div>
+          <ol class="deal-steps">
+            <li><b>Запрос и проверка Encar</b>Определяем модель, бюджет и льготный утиль (≤160 л.с.). Отсеиваем машины со скруткой, коммерческим использованием и критическими пометками X/W.</li>
+            <li><b>Договор и депозит 100 000 ₽</b>Фиксируем подбор, выездной осмотрщик едет к машине: проверяет толщиномером ЛКП, мотор, салон и присылает подробный видеоотчёт.</li>
+            <li><b>Бронирование и оплата по инвойсу</b>Оплата в рублях по официальному счёту с QR-кодом через Сбербанк или Т-Банк. На выкуп после залога около 5 рабочих дней (перевод ~3 дня).</li>
+            <li><b>Стоянка, снятие с учёта и паром</b>Автовозом в порт и еженедельным паромом во Владивосток (в пути ~2 дня; при выкупе в понедельник обычно успеваем на четверговый рейс).</li>
+            <li><b>Таможня, ЭПТС и выдача</b>Пошлину и утиль клиент платит сам по квитанции. Таможня + лаборатория + ЭПТС занимают до 2 недель. Выдача во Владивостоке или отправка автовозом в ваш город.</li>
+          </ol>
+        </div>
+
+        <div>
+          <div class="h3" style="margin:6px 0 8px">Привезли и проверили в @skyexport</div>
+          <div class="chips" id="caseCity" style="margin-bottom:6px"></div>
+          <div class="panel" style="padding-block:4px" id="caseList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Кабинет партнёра / Менеджер -->
+    <section class="view gut adm" id="v-admin" aria-label="Кабинет партнёра" hidden>
+      <div class="sec-h"><div class="eyebrow">Кабинет партнёра (Дев)</div><h2>Настройка бота, цен и Авито/Дрома</h2><p class="note">Клиенты не видят этот экран, если открыть приложение со ссылкой <code>?client=1</code>.</p></div>
+      <div class="stack">
+        <div class="panel" style="display:grid;gap:10px">
+          <h3>Твой бот и наценка</h3>
+          <div class="form">
+            <label class="wide">Куда шлём заявки (ник лички или бота без @) <input id="admBot" placeholder="например, dev_korea_auto"></label>
+            <label class="wide">Твоя партнёрская наценка, ₽ <input id="admMarkup" type="number" step="5000" min="0"></label>
+          </div>
+          <label class="tog"><input type="checkbox" id="admIsDm"> Это личный аккаунт (текст заявки подставится в чат сразу в 1 тап)</label>
+          <div class="chips wrap" id="markupPresets">
+            <button class="chip" type="button" data-m="0">0 ₽ (чистая)</button>
+            <button class="chip" type="button" data-m="20000">20 000 ₽</button>
+            <button class="chip" type="button" data-m="30000">30 000 ₽</button>
+            <button class="chip" type="button" data-m="50000">50 000 ₽</button>
+          </div>
+          <button class="btn pri sm" type="button" id="copyClientLink">Скопировать ссылку для @BotFather (?client=1)</button>
+          <p class="note">Как подключить в @BotFather: <code>/mybots</code> → выбери своего бота → <b>Bot Settings → Menu Button → Configure menu button</b> → вставь скопированную ссылку → назови кнопку <b>«Каталог и расчёт»</b>.</p>
+        </div>
+
+        <div class="panel" style="display:grid;gap:10px">
+          <h3>Генератор объявлений для Авито и Дром</h3>
+          <p class="note">Выбери рентабельную тачку (до 160 л.с.), сразу подставится твоя наценка и ссылка на твоего бота.</p>
+          <select class="sel" id="adCarSel"></select>
+          <pre class="adbox" id="adOut"></pre>
+          <button class="btn navy sm" type="button" id="adCopyBtn">Скопировать текст для Авито / Дрома</button>
+        </div>
+
+        <div class="panel" style="display:grid;gap:8px">
+          <h3>Ставки Sky Export и автовоза</h3>
+          <p class="note">Расходы в Корее (2 000 000 ₩) и брокер (100 000 ₽) взяты из методички и <code>calc.skypexport.pro</code>. Если с Евгением договорился о 0% комиссии компании — поставь «Комиссия компании (Корея) = 0».</p>
+          <div class="form" id="setForm"></div>
+          <button class="btn sec sm" type="button" id="setReset">Сбросить ставки по умолчанию</button>
+        </div>
+
+        <div class="panel">
+          <h3>Наличие в каталоге</h3>
+          <p class="note" id="admCat"></p>
+          <div id="soldList" style="margin-top:6px"></div>
+        </div>
+
+        <div class="panel" style="display:grid;gap:8px">
+          <h3>Шпаргалка партнёра (из методички Sky Export)</h3>
+          <ol>
+            <li><b>Ответ про курс ЦБ:</b> «Курс ЦБ — ориентир для пошлины. По нему нельзя купить воны и перевести в Корею — банки и агенты берут маржу. Мы считаем по фактическому курсу инвойса на сегодня».</li>
+            <li><b>Льготный утиль (1 раз в год):</b> уточни у клиента, не ввозил ли он авто на себя за последние 12 мес. Иначе утиль вырастет в разы. Нельзя продавать авто год!</li>
+            <li><b>Деньги клиента до бронирования:</b> на выкуп ~5 рабочих дней, перевод идёт ~3 дня → у клиента всего <b>1–2 дня</b> на оплату через Сбер или Т-Банк. Заранее проверь лимиты!</li>
+            <li><b>График парома:</b> выкуп в понедельник → шанс уйти четверговым паромом; во вторник/среду — следующий рейс через неделю.</li>
+            <li><b>Контакты Sky Export:</b> Telegram <code>@sky_export</code>, основной WA/TG <code>+7 924 252-19-25</code>, Евгений (Корея) <code>+82 10-8489-3925</code>, личный <code>@evg_nam</code>.</li>
+          </ol>
+        </div>
+
+        <button class="btn sec" type="button" data-go="catalog">← Вернуться в каталог</button>
+      </div>
+    </section>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Разделы" id="tabs">
+    <button type="button" role="tab" data-tab="catalog"><svg viewBox="0 0 24 24"><path d="M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v4h-2.5M3 13v4h2.5M3 13h18M8.5 17h7"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg>Каталог</button>
+    <button type="button" role="tab" data-tab="pick"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>Подбор</button>
+    <button type="button" role="tab" data-tab="fav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Избранное<span class="badge" id="favBadge" hidden></span></button>
+    <button type="button" role="tab" data-tab="calc"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h4"/></svg>Калькулятор</button>
+    <button type="button" role="tab" data-tab="cases"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>Сделка</button>
+  </nav>
+
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-name"><div class="grab"><button class="x" type="button" id="shx" aria-label="Закрыть">×</button></div><div id="shb"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+
+/* ===== Параметры URL (удобно передавать прямо в @BotFather) =====
+   Пример для клиента: ?bot=ТВОЙ_БОТ&markup=20000&client=1 */
+const QS = new URLSearchParams(location.search);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+const CFG = {
+  brandName: "SKY EXPORT",
+  manager: QS.get("bot") || store.get("sky-bot", "sky_export"),
+  managerIsBot: QS.has("dm") ? false : store.get("sky-isbot", true),
+  channel: "skyexport",
+  site: "https://skypexport.pro/",
+  rateJsonUrl: "https://calc.skypexport.pro/rate.json",
+  api: null,
+  botApp: QS.get("botapp") || null,
+  clientMode: QS.has("client") || QS.has("embed")
+};
+
+const TG = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+if (TG) {
+  document.body.classList.add("tg");
+  TG.ready();
+  TG.expand();
+  document.documentElement.dataset.theme = TG.colorScheme === "dark" ? "dark" : "light";
+}
+const savedTheme = store.get("sky-theme", "");
+if (!TG && savedTheme) document.documentElement.dataset.theme = savedTheme;
+
+/* ===== География РФ (для расчёта автовоза от Владивостока / Уссурийска) ===== */
+const GEO = [
+  ["Владивосток","Владивостоке",43.12,131.89,"25"],["Уссурийск","Уссурийске",43.80,131.95,"25"],["Хабаровск","Хабаровске",48.48,135.07,"27"],
+  ["Благовещенск","Благовещенске",50.26,127.53,"28"],["Чита","Чите",52.03,113.50,"75"],["Улан-Удэ","Улан-Удэ",51.83,107.58,"03"],
+  ["Иркутск","Иркутске",52.29,104.28,"38"],["Красноярск","Красноярске",56.01,92.85,"24"],["Кемерово","Кемерово",55.35,86.09,"42"],
+  ["Томск","Томске",56.48,84.95,"70"],["Новосибирск","Новосибирске",55.03,82.92,"54"],["Барнаул","Барнауле",53.35,83.78,"22"],
+  ["Омск","Омске",54.99,73.37,"55"],["Сургут","Сургуте",61.25,73.40,"86"],["Тюмень","Тюмени",57.15,65.53,"72"],
+  ["Екатеринбург","Екатеринбурге",56.84,60.61,"96"],["Челябинск","Челябинске",55.16,61.40,"74"],["Пермь","Перми",58.01,56.25,"59"],
+  ["Уфа","Уфе",54.74,55.97,"02"],["Казань","Казани",55.79,49.12,"16"],["Нижнекамск","Нижнекамске",55.64,51.82,"16"],
+  ["Самара","Самаре",53.20,50.15,"63"],["Нижний Новгород","Нижнем Новгороде",56.33,44.00,"52"],["Москва","Москве",55.76,37.62,"77"],
+  ["Санкт-Петербург","Санкт-Петербурге",59.94,30.31,"78"],["Воронеж","Воронеже",51.66,39.20,"36"],["Волгоград","Волгограде",48.71,44.51,"34"],
+  ["Ростов-на-Дону","Ростове-на-Дону",47.22,39.72,"61"],["Краснодар","Краснодаре",45.04,38.98,"23"],["Мурманск","Мурманске",68.97,33.07,"51"]
+];
+const G = n => GEO.find(g => g[0] === n);
+
+/* ===== Ставки Sky Export (из методички и calc.skypexport.pro) + наценка партнёра ===== */
+const DEFAULT_SET = {
+  partnerMarkup: 20000,   // наценка Дева, ₽
+  krRate: 63.3,           // ₽ за 1000 ₩ (обновляется из calc.skypexport.pro/rate.json)
+  krCosts: 2000000,       // расходы в Корее, ₩ (2 осмотра, стоянка, снятие с учёта, документы, паром до Владивостока)
+  krBroker: 100000,       // брокер, СВХ, лаборатория, ЭПТС во Владивостоке, ₽
+  krCompany: 30000,       // комиссия Sky Export (можно поставить 0 в #admin)
+  cnRateMarkup: 2.5,      // % наценки к ЦБ за оплату инвойса в Китай
+  cnCosts: 6000,          // расходы по Китаю, ¥
+  cnDelivery: 120000,     // доставка до Владивостока / Уссурийска, ₽
+  cnBroker: 100000,       // оформление РФ, ₽
+  jpRate: 54.2,           // ₽ за 100 ¥
+  jpCosts: 120000,        // расходы по Японии, ¥
+  jpBroker: 85000,        // брокер Япония, ₽
+  jpCompany: 50000,       // комиссия Япония, ₽
+  leadMonths: 1,          // мес. до таможни при проверке проходного возраста
+  perKm: 22,              // автовоз по России, ₽/км
+  minHaul: 25000,         // мин. стоимость автовоза
+  loanRate: 24,
+  loanDown: 30,
+  loanTerm: 60
+};
+const SET_FIELDS = [
+  ["krRate","Корея: курс, ₽ за 1000 ₩",0.1], ["krCosts","Корея: расходы по Корее, ₩",100000],
+  ["krBroker","Корея: брокер/СБКТС/ЭПТС, ₽",5000], ["krCompany","Корея: комиссия Sky Export, ₽",5000],
+  ["cnRateMarkup","Китай: наценка к курсу ЦБ ¥, %",0.1], ["cnCosts","Китай: расходы, ¥",500],
+  ["cnDelivery","Китай: доставка до ВЛ/Усс., ₽",5000], ["cnBroker","Китай: оформление РФ, ₽",5000],
+  ["jpRate","Япония: курс, ₽ за 100 ¥",0.1], ["jpCosts","Япония: расходы, ¥",5000],
+  ["perKm","Автовоз по РФ, ₽/км",1], ["minHaul","Автовоз минимум, ₽",5000],
+  ["loanRate","Кредит, % годовых",0.5], ["leadMonths","Запас мес. до таможни",1]
+];
+const LS = "skyexport-settings-v1";
+let SET = { ...DEFAULT_SET, ...store.get(LS, {}) };
+if (QS.has("markup")) { const m = Number(QS.get("markup")); if (!isNaN(m) && m >= 0) SET.partnerMarkup = m; }
+
+let CITY = store.get("skyexport-city", "Владивосток"); if (CITY && !G(CITY)) CITY = "Владивосток";
+const FAV = new Set(store.get("skyexport-fav", []));
+const CMP = new Set(store.get("skyexport-cmp", []));
+const SOLD = new Set(store.get("skyexport-sold", DATA.sold || []));
+
+if (CFG.clientMode) {
+  document.getElementById("testbar").hidden = true;
+}
+
+const fmt = n => Math.round(n).toLocaleString("ru-RU");
+const dec = n => String(n).replace(".", ",");
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const MONTHS = ["январе","феврале","марте","апреле","мае","июне","июле","августе","сентябре","октябре","ноябре","декабре"];
+const MON_G = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const addM = (d, m) => { const x = new Date(d); x.setMonth(x.getMonth() + m); return x; };
+const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const ym = s => { const [y, m] = String(s || "2022-09").split("-").map(Number); return new Date(y, (m || 1) - 1, 15); };
+const mDiff = (a, b) => (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth());
+let toastT; function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("on"), 2200); }
+
+/* ===== Тема ===== */
+$("themeBtn").onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+  const nxt = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = nxt;
+  store.set("sky-theme", nxt);
+};
+
+/* ===== Живые курсы (calc.skypexport.pro/rate.json + ЦБ РФ) ===== */
+let LIVE_RATES = { ...DATA.rates };
+let rateNote = "";
+async function fetchLiveRates() {
+  try {
+    const r = await fetch(CFG.rateJsonUrl + "?t=" + Date.now(), { cache: "no-store" });
+    if (r.ok) {
+      const d = await r.json();
+      if (d.korea >= 30 && d.korea <= 120) { LIVE_RATES.korea = d.korea; SET.krRate = d.korea; }
+      if (d.japan >= 30 && d.japan <= 100) { LIVE_RATES.japan = d.japan; SET.jpRate = d.japan; }
+      if (d.updatedAt) {
+        const dt = new Date(d.updatedAt);
+        if (!isNaN(dt)) {
+          const p = {};
+          new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Seoul", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(dt).forEach(x => p[x.type] = x.value);
+          rateNote = `${p.day}.${p.month} ${p.hour}:${p.minute} (Сеул)`;
+        }
+      }
+    }
+  } catch (e) {}
+  try {
+    const r = await fetch("https://www.cbr-xml-daily.ru/daily_json.js", { cache: "no-store" });
+    if (r.ok) {
+      const d = await r.json();
+      const val = k => d.Valute[k].Value / d.Valute[k].Nominal;
+      LIVE_RATES.eur = val("EUR");
+      LIVE_RATES.cny = val("CNY");
+      LIVE_RATES.krw1 = val("KRW");
+      LIVE_RATES.jpy1 = val("JPY");
+      LIVE_RATES.date = new Date(d.Date).toLocaleDateString("ru-RU");
+    }
+  } catch (e) {}
+  if (!$("v-calc").hidden) renderOwn();
+}
+
+/* ===== Ценообразование с наценкой партнёра + автовоз ===== */
+const carBasePrice = c => c.price + (SET.partnerMarkup || 0);
+function roadKm(a, b) { const r = x => x * Math.PI / 180, la1 = r(a[2]), la2 = r(b[2]), dl = r(b[3] - a[3]);
+  const d = 2 * 6371 * Math.asin(Math.sqrt(Math.sin((la2 - la1) / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin(dl / 2) ** 2)); return Math.round(d * 1.4 / 10) * 10; }
+function haul(fromCity, to) {
+  const dest = G(to); if (!dest) return null;
+  let best = null;
+  for (const o of String(fromCity).split(" / ").map(G).filter(Boolean)) { const km = o[0] === dest[0] ? 0 : roadKm(o, dest); if (!best || km < best.km) best = { from: o, km }; }
+  if (!best) return null;
+  if (best.km < 150) return { ...best, dest, cost: 0, days: 0, dmin: 0, dmax: 0 };
+  const days = Math.ceil(best.km / 550) + 2;
+  return { ...best, dest, cost: Math.max(SET.minHaul, Math.round(best.km * SET.perKm / 1000) * 1000), days, dmin: Math.max(2, days - 2), dmax: days + 3 };
+}
+const deliv = c => {
+  const base = carBasePrice(c);
+  const h = CITY ? haul(c.city, CITY) : null;
+  return { base, h, total: base + (h ? h.cost : 0) };
+};
+
+/* ===== Сроки по методичке Sky Export ===== */
+const STAGES = {
+  "Корея": [["Осмотр и выкуп у дилера (Encar)",2,5],["Снятие с учёта и паром во Владивосток",4,7],["Таможня во Владивостоке",5,10],["Лаборатория, СБКТС и ЭПТС",3,4]],
+  "Китай": [["Выкуп, проверка и экспорт из Китая",5,8],["Доставка до Владивостока / Уссурийска",7,10],["Таможня и СВХ",5,8],["Лаборатория, СБКТС и ЭПТС",3,5]],
+  "Япония": [["Покупка и оформление в Японии",4,7],["Фрахт до Владивостока",5,8],["Таможня, СБКТС и ЭПТС",7,11]]
+};
+function timeline(c) {
+  const st = (STAGES[c.from] || STAGES["Корея"]).map(s => [...s]);
+  const base = String(c.city).split(" / ")[0];
+  const d = deliv(c);
+  if (d.h && d.h.cost) st.push([`Автовоз ${d.h.from[0]} → ${d.h.dest[0]}`, d.h.dmin, d.h.dmax]);
+  const min = st.reduce((s, x) => s + x[1], 0), max = st.reduce((s, x) => s + x[2], 0);
+  return { st, min, max, where: d.h ? d.h.dest[0] : base };
+}
+const dayStr = d => `${d.getDate()} ${MON_G[d.getMonth()]}`;
+function arriveStr(t) { const now = new Date(), a = addD(now, t.min), b = addD(now, t.max);
+  return a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.getDate()} ${MON_G[b.getMonth()]}` : `${dayStr(a)} – ${dayStr(b)}`; }
+
+const monthly = (price, downPct, months, rate) => { const P = price * (1 - downPct / 100), r = rate / 1200; return r ? P * r / (1 - Math.pow(1 + r, -months)) : P / months; };
+
+/* ===== Точные таможенные таблицы 2026 из calc.skypexport.pro ===== */
+const DUTY_NEW = [[8500,.54,2.5],[16700,.48,3.5],[42300,.48,5.5],[84500,.48,7.5],[169000,.48,15],[Infinity,.48,20]];
+const DUTY_3_5 = [[1000,1.5],[1500,1.7],[1800,2.5],[2300,2.7],[3000,3.0],[Infinity,3.6]];
+const DUTY_5P  = [[1000,3.0],[1500,3.2],[1800,3.5],[2300,4.8],[3000,5.0],[Infinity,5.7]];
+const CUSTOMS_FEE = [[200000,1231],[450000,2462],[1200000,4924],[2700000,13541],[4200000,18465],[5500000,21344],[10000000,49240],[Infinity,73860]];
+const UTIL_BASE = 20000;
+const UTIL_ICE = [
+  { upTo: 1000, rows: [[160,0.17,0.26],[190,15.36,28.43],[220,15.84,29.28],[250,16.2,30.12],[Infinity,17.28,30.12]] },
+  { upTo: 2000, rows: [[160,0.17,0.26],[190,45,74.64],[220,47.64,79.2],[250,50.52,83.88],[280,57.12,91.92],[310,64.56,100.56],[340,72.96,110.16],[370,83.16,120.6],[400,94.8,132],[430,108,144.6],[460,123.24,158.4],[500,140.4,173.4],[Infinity,160.08,189.84]] },
+  { upTo: 3000, rows: [[160,0.17,0.26],[190,115.34,172.8],[220,118.2,175.08],[250,120.12,177.6],[280,126,183],[310,131.04,188.52],[340,136.32,193.68],[370,141.72,199.08],[400,147.48,204.72],[430,153.36,210.48],[460,159.48,216.36],[500,165.84,222.36],[Infinity,172.44,228.6]] },
+  { upTo: 3500, rows: [[160,129.2,197.81],[190,131.76,200.04],[220,134.4,202.2],[250,137.16,204.36],[280,140.52,207.24],[310,144,212.4],[340,151.92,217.8],[370,160.32,224.28],[400,169.2,231],[430,178.44,237.96],[460,188.28,245.04],[500,198.6,252.48],[Infinity,209.52,260.04]] },
+  { upTo: Infinity, rows: [[160,164.53,216.29],[190,167.28,219.48],[220,170.16,222.84],[250,173.04,226.2],[280,176.52,231.36],[310,180,236.64],[340,186.36,249.6],[370,192.88,263.4],[400,199.68,277.92],[430,206.64,293.16],[460,213.84,309.36],[500,221.28,326.4],[Infinity,229.08,344.28]] }
+];
+const UTIL_ELECTRIC = [[80,0.17,0.26],[100,49.56,82.08],[130,65.88,95.64],[160,78,111.36],[190,92.4,129.72],[220,109.68,151.2],[250,129.96,176.16],[280,153.96,205.2],[Infinity,182.4,239.04]];
+const JP_COMM = [[1500000,0],[2000000,10000],[2500000,30000],[3000000,40000],[3500000,50000],[4000000,60000],[4500000,70000],[5000000,85000],[5500000,100000],[Infinity,100000]];
+const pick = (tbl, x) => tbl.find(r => x <= r[0]);
+
+let calcCountry = "korea";
+let calcAge = "mid";
+let calcEng = "ice";
+
+function ageInfo(made) {
+  const now = new Date();
+  const m = mDiff(made, addM(now, SET.leadMonths));
+  const cls = m < 36 ? "new" : m <= 60 ? "mid" : "old";
+  if (cls === "mid") return { m, cls, tone: "good", text: `Возраст на таможне ~${Math.floor(m/12)} г. ${m%12} мес. — проходная категория (3–5 лет), пошлина минимальная. Запас ещё ${60 - m} мес.` };
+  if (cls === "new") { const d = addM(made, 36); return { m, cls, tone: "warn", text: `Меньше 3 лет — пошлина считается от стоимости. Проходной станет в ${MONTHS[d.getMonth()]} ${d.getFullYear()} г. (через ${36 - m} мес.).` }; }
+  return { m, cls, tone: "bad", text: "Старше 5 лет — повышенная ставка пошлины за каждый см³." };
+}
+
+function calcSkyOwn(price, cc, hp, madeStr, cityName) {
+  const R = LIVE_RATES;
+  const a = ageInfo(ym(madeStr));
+  const ageCat = calcAge || a.cls;
+  let payRate = 1, cbrCur = 1, curSym = "₩", curName = "Корея", localCosts = 0, localLabel = "", broker = 0, company = 0, extraNote = "", comCur = 0;
+
+  if (calcCountry === "korea") {
+    payRate = SET.krRate / 1000;
+    cbrCur = R.krw1 || 0.060;
+    curSym = "₩"; curName = "Расходы в Корее";
+    localCosts = SET.krCosts;
+    localLabel = "Расходы по Корее (2 осмотра, снятие с учёта, документы, паром до Владивостока)";
+    broker = SET.krBroker;
+    company = SET.krCompany + (SET.partnerMarkup || 0);
+  } else if (calcCountry === "china") {
+    payRate = R.cny * (1 + SET.cnRateMarkup / 100);
+    cbrCur = R.cny;
+    curSym = "¥"; curName = "Расходы в Китае";
+    localCosts = SET.cnCosts;
+    localLabel = "Расходы в Китае (осмотр, экспорт, доставка до границы)";
+    broker = SET.cnBroker;
+    company = (SET.partnerMarkup || 0);
+  } else {
+    payRate = SET.jpRate / 100;
+    cbrCur = R.jpy1 || 0.56;
+    curSym = "¥"; curName = "Расходы в Японии";
+    comCur = pick(JP_COMM, price)[1];
+    localCosts = SET.jpCosts + comCur;
+    localLabel = "Расходы по Японии + фрахт";
+    broker = SET.jpBroker;
+    company = SET.jpCompany + (SET.partnerMarkup || 0);
+  }
+
+  const customsRub = price * cbrCur;
+  const eurV = customsRub / R.eur;
+  let dutyEur, dutyNote;
+  if (ageCat === "new") {
+    const [, pct, min] = pick(DUTY_NEW, eurV);
+    const p = eurV * pct, q = cc * min;
+    dutyEur = Math.max(p, q);
+    dutyNote = p >= q ? `${Math.round(pct*100)}% от ${fmt(eurV)} €` : `мин. ${dec(min)} € × ${fmt(cc)} см³`;
+  } else {
+    const rate = pick(ageCat === "mid" ? DUTY_3_5 : DUTY_5P, cc)[1];
+    dutyEur = cc * rate;
+    dutyNote = `${dec(rate)} € × ${fmt(cc)} см³`;
+  }
+  const dutyRub = dutyEur * R.eur;
+  const feeRub = pick(CUSTOMS_FEE, customsRub)[1];
+
+  const older = ageCat !== "new";
+  const uIdx = older ? 2 : 1;
+  let utilRub, utilPref, utilNote;
+  if (calcEng === "seq") {
+    utilRub = UTIL_BASE * pick(UTIL_ELECTRIC, hp)[uIdx];
+    utilPref = hp <= 80;
+    utilNote = utilPref ? "Льготная ставка (≤80 л.с. электромотора)" : `${hp} л.с. — свыше 80 л.с., повышенный утильсбор`;
+  } else {
+    const grp = UTIL_ICE.find(g => cc <= g.upTo);
+    utilRub = UTIL_BASE * pick(grp.rows, hp)[uIdx];
+    utilPref = cc <= 3000 && hp <= 160;
+    utilNote = utilPref ? "Льготный утиль: до 160 л.с. и ≤3.0 л (1 авто в год)" : `${hp} л.с. — свыше 160 л.с., коммерческая ставка`;
+  }
+
+  const carRub = price * payRate;
+  const localRub = localCosts * payRate;
+  const countryDelivery = calcCountry === "china" ? SET.cnDelivery : 0;
+  const city = G(cityName) || G("Владивосток");
+  const h = haul("Владивосток", city[0]);
+
+  const rows = [
+    ["Стоимость автомобиля", carRub, `${fmt(price)} ${curSym} по фактическому курсу инвойса (${calcCountry === "korea" ? dec(SET.krRate) + " ₽ / 1000 ₩" : calcCountry === "japan" ? dec(SET.jpRate) + " ₽ / 100 ¥" : dec(payRate.toFixed(2)) + " ₽ / ¥"})`],
+    [curName, localRub, `${fmt(localCosts)} ${curSym} — ${localLabel}`],
+  ];
+  if (countryDelivery) rows.push(["Доставка до РФ (Уссурийск/ВЛ)", countryDelivery, "Перевозка до границы и СВХ"]);
+  rows.push(
+    ["Таможенная пошлина", dutyRub, `${fmt(dutyEur)} € (${dutyNote})`],
+    ["Таможенный сбор", feeRub, "Ставка 2026 по таможенной стоимости"],
+    ["Утилизационный сбор", utilRub, utilNote, !utilPref],
+    ["Оформление во Владивостоке", broker, "Брокер, СВХ, лаборатория, СБКТС и ЭПТС"],
+    ["Подбор, осмотр и сопровождение", company, "Полная проверка авто, фото/видеоотчёты, договор"]
+  );
+  if (h && h.cost) rows.push([`Автовоз Владивосток → ${city[0]}`, h.cost, `≈ ${fmt(h.km)} км, в пути ~${h.days} дн.`]);
+
+  const total = rows.reduce((s, r) => s + r[1], 0);
+  return { rows, total, age: a, city, utilPref, dutyRub, feeRub, utilRub, price, curSym };
+}
+
+/* ===== Общие помощники ===== */
+const region = city => (G(String(city).split(" / ")[0]) || [])[4] || "25";
+const inCity = city => { const parts = String(city).split(" / ").map(x => (G(x) || [])[1] || x); return (parts[0].startsWith("Вл") ? "во " : "в ") + parts.join(" / "); };
+function plate(sum, reg, lg) { const p = el("span", "plate" + (lg ? " lg" : "")); p.append(el("b", null, fmt(sum) + " ₽")); const s = el("small"); s.append(reg || "25"); s.append(el("em", null, "RUS")); p.append(s); p.setAttribute("aria-label", fmt(sum) + " рублей"); return p; }
+function setCity(n) { CITY = n; store.set("skyexport-city", n); for (const s of document.querySelectorAll("select.citysel")) s.value = n; }
+function citySelect(withPost, onChange) {
+  const s = el("select", "citysel"); s.setAttribute("aria-label", "Ваш город");
+  if (withPost) { const o = el("option", null, "Владивосток (как в канале)"); o.value = ""; s.append(o); }
+  for (const g of GEO) { const o = el("option", null, g[0]); o.value = g[0]; s.append(o); }
+  s.value = CITY; s.onchange = () => { setCity(s.value); refreshAll(); onChange && onChange(); }; return s;
+}
+const isLg = c => c.lgota === true || (c.hp != null && c.hp <= 160 && c.fuel !== "ev");
+const kmLabel = c => c.km <= 200 ? (c.km ? `${c.km} км, новая` : "новая") : fmt(c.km) + " км";
+const engLabel = c => c.engine + (c.hp ? `, ${c.hp} л.с.` : (c.lgota ? ", до 160 л.с." : ""));
+const carById = id => DATA.cars.find(c => c.id === id);
+const shareUrl = c => CFG.botApp ? `https://t.me/${CFG.botApp}?startapp=${c.id}` : location.href.split("#")[0] + "#car-" + c.id;
+const heartSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+function toggleFav(id) { if (FAV.has(id)) { FAV.delete(id); CMP.delete(id); } else { FAV.add(id); toast("Добавлено в избранное"); }
+  store.set("skyexport-fav", [...FAV]); store.set("skyexport-cmp", [...CMP]); favBadge(); }
+function favBadge() { const b = $("favBadge"); b.hidden = !FAV.size; b.textContent = FAV.size; }
+function heartBtn(c) { const h = el("button", "heart"); h.type = "button"; h.innerHTML = heartSvg; h.setAttribute("aria-label", "В избранное: " + c.name);
+  h.setAttribute("aria-pressed", FAV.has(c.id)); h.onclick = e => { e.stopPropagation(); toggleFav(c.id); h.setAttribute("aria-pressed", FAV.has(c.id)); }; return h; }
+
+/* ===== Вкладки ===== */
+const TABS = ["catalog","pick","fav","calc","cases","admin"];
+const TITLES = { catalog: "Каталог", pick: "Подбор авто", fav: "Избранное", calc: "Калькулятор", cases: "Сделка и кейсы", admin: "Кабинет партнёра" };
+function show(t) {
+  if (t.startsWith("car-")) { const c = carById(t.slice(4)); if (c) { show("catalog"); openCar(c); return; } }
+  if (t === "admin" && CFG.clientMode) t = "catalog";
+  if (!TABS.includes(t)) t = "catalog";
+  for (const k of TABS) $("v-" + k).hidden = k !== t;
+  for (const b of $("tabs").children) b.setAttribute("aria-selected", b.dataset.tab === t);
+  $("topnote").textContent = TITLES[t];
+  closeSheet(); $("app").scrollTop = 0; scrollTo(0, 0);
+  if (t === "fav") renderFav(); if (t === "pick") renderPickMatch(); if (t === "admin") renderAdmin(); if (t === "calc") renderOwn();
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button[data-tab]"); if (!b) return; if (location.hash !== "#" + b.dataset.tab) location.hash = b.dataset.tab; else show(b.dataset.tab); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) location.hash = b.dataset.go; });
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+/* ===== Каталог и фильтры ===== */
+const BODY = { all: "Все", suv: "Кроссоверы", sedan: "Седаны", van: "Минивэны" };
+const FUEL = { petrol: "Бензин", diesel: "Дизель", hybrid: "Гибрид", ev: "Электро" };
+const F = { body: "all", brand: new Set(), from: new Set(), fuel: new Set() };
+const matchBody = (c, k) => k === "all" || c.body === k;
+const steps = [1500000,1900000,2400000,3000000,4500000,6500000,Infinity];
+const budget = $("budget"); budget.max = steps.length - 1; budget.value = steps.length - 1;
+function chipGroup(box, items, set, single, onChange) {
+  box.replaceChildren(...items.map(([k, label]) => { const b = el("button", "chip", label); b.type = "button";
+    b.setAttribute("aria-pressed", single ? F.body === k : set.has(k));
+    b.onclick = () => { if (single) { F.body = k; for (const x of box.children) x.setAttribute("aria-pressed", x === b); }
+      else { set.has(k) ? set.delete(k) : set.add(k); b.setAttribute("aria-pressed", set.has(k)); } (onChange || render)(); };
+    return b; }));
+}
+function bodyChips() { chipGroup($("chips"), Object.keys(BODY).filter(k => DATA.cars.some(c => matchBody(c, k))).map(k => [k, `${BODY[k]} · ${DATA.cars.filter(c => matchBody(c, k)).length}`]), null, true); }
+bodyChips();
+function filterChips() {
+  chipGroup($("fBrand"), [...new Set(DATA.cars.map(c => c.brand))].sort().map(b => [b, b]), F.brand);
+  chipGroup($("fFrom"), [...new Set(DATA.cars.map(c => c.from))].map(f => [f, f]), F.from);
+  chipGroup($("fFuel"), Object.keys(FUEL).filter(k => DATA.cars.some(c => c.fuel === k)).map(k => [k, FUEL[k]]), F.fuel);
+}
+filterChips();
+{ const ys = [...new Set(DATA.cars.map(c => +c.year))].sort(); $("fYear").append(Object.assign(el("option", null, "любой"), { value: "" }));
+  for (const y of ys) $("fYear").append(Object.assign(el("option", null, String(y)), { value: y })); }
+$("fToggle").onclick = () => { const p = $("fpanel"); p.hidden = !p.hidden; $("fToggle").setAttribute("aria-expanded", !p.hidden); p.parentElement.classList.toggle("open", !p.hidden); };
+$("fReset").onclick = () => { F.brand.clear(); F.from.clear(); F.fuel.clear(); $("fYear").value = ""; $("fKm").value = ""; $("fAwd").checked = false; $("lgota").checked = false;
+  for (const box of ["fBrand", "fFrom", "fFuel"]) for (const b of $(box).children) b.setAttribute("aria-pressed", false); render(); };
+for (const id of ["fYear", "fKm", "fAwd", "lgota", "fSold", "sort"]) $(id).addEventListener("change", render);
+budget.oninput = render;
+
+function filtered() {
+  const lim = steps[+budget.value], y = +$("fYear").value || 0, km = $("fKm").value === "" ? Infinity : +$("fKm").value;
+  return DATA.cars.filter(c => matchBody(c, F.body) && deliv(c).total <= lim
+    && (!F.brand.size || F.brand.has(c.brand)) && (!F.from.size || F.from.has(c.from)) && (!F.fuel.size || F.fuel.has(c.fuel))
+    && +c.year >= y && c.km <= km && (!$("fAwd").checked || c.drive === "полный") && (!$("lgota").checked || isLg(c))
+    && ($("fSold").checked || !SOLD.has(c.id)));
+}
+function sorted(list) {
+  const s = $("sort").value, key = { price: c => deliv(c).total, "-price": c => -deliv(c).total, year: c => -(+c.year), km: c => c.km, days: c => timeline(c).min }[s];
+  return list.sort((a, b) => (SOLD.has(a.id) - SOLD.has(b.id)) || key(a) - key(b));
+}
+function photoEl(src, alt, pos) { const img = new Image(); img.src = src; img.alt = alt; img.loading = "lazy"; img.decoding = "async"; if (pos) img.style.objectPosition = pos; return img; }
+function card(c) {
+  const d = deliv(c), b = el("article", "card" + (SOLD.has(c.id) ? " sold" : "")); b.tabIndex = 0; b.setAttribute("role", "button");
+  b.setAttribute("aria-label", `${c.name}, под ключ ${fmt(d.total)} рублей. Открыть`);
+  const ph = el("div", "ph"); ph.append(photoEl(c.photos[0], c.name, c.pos));
+  const tags = el("div", "tags");
+  if (SOLD.has(c.id)) tags.append(el("span", "tag bad", "Продано"));
+  if (c.fresh) tags.append(el("span", "tag acc", "Свежий лот"));
+  if (isLg(c)) tags.append(el("span", "tag good", "До 160 л.с."));
+  tags.append(el("span", "tag", c.from === "Корея" ? "🇰🇷 Корея" : "🇨🇳 Китай"));
+  ph.append(tags, heartBtn(c));
+  if (c.photos.length > 1) ph.append(el("span", "cnt", `${c.photos.length} фото`));
+  const cb = el("div", "cb"); cb.append(el("h3", null, c.name), el("div", "trim", c.trim));
+  const sp = el("div", "specs"); for (const v of [c.year + " г.", kmLabel(c), engLabel(c), c.drive]) if (v) sp.append(el("span", null, v)); cb.append(sp);
+  const pr = el("div", "pr"), L = el("div");
+  const pref = c.priceFrom ? "от " : "";
+  if (d.h) { L.append(el("div", "lbl", `Под ключ ${inCity(d.h.dest[0])} ${pref}`), plate(d.total, d.h.dest[4]));
+    if (d.h.cost) L.append(el("div", "via", `${fmt(d.base)} ₽ ${inCity(d.h.from[0])} + автовоз ${fmt(d.h.cost)} ₽`)); }
+  else L.append(el("div", "lbl", `Под ключ ${inCity(c.city)} ${pref}`), plate(d.base, region(c.city)));
+  const t = timeline(c), R = el("div", "mo"); R.append(el("b", null, `от ${fmt(monthly(d.total, SET.loanDown, SET.loanTerm, SET.loanRate))} ₽/мес`), `срок ≈ ${t.min}–${t.max} дн.`);
+  pr.append(L, R); cb.append(pr);
+  b.append(ph, cb);
+  b.onclick = () => openCar(c); b.onkeydown = e => { if (e.target === b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openCar(c); } };
+  return b;
+}
+function render() {
+  const lim = steps[+budget.value];
+  $("bout").value = lim === Infinity ? "без лимита" : fmt(lim) + " ₽";
+  const list = sorted(filtered());
+  $("list").replaceChildren(...(list.length ? list.map(card) : [el("p", "empty", "Под эти фильтры ничего нет. Сбросьте фильтры или оставьте заявку на подбор с Encar / Китая.")]));
+  $("count").textContent = `${list.length} из ${DATA.cars.length} лотов`;
+  const nf = F.brand.size + F.from.size + F.fuel.size + (+!!$("fYear").value) + (+!!$("fKm").value) + (+$("fAwd").checked) + (+$("lgota").checked);
+  $("activeF").textContent = nf ? `фильтров: ${nf}` : ""; $("fToggle").textContent = nf ? `Фильтры · ${nf}` : "Фильтры";
+  $("partnerBadge").textContent = `Режим партнёра · наценка +${fmt(SET.partnerMarkup)} ₽ · @${CFG.manager}`;
+}
+
+/* ===== Заявка к боту / менеджеру ===== */
+async function deliverLead(lines, meta) {
+  const u = TG && TG.initDataUnsafe && TG.initDataUnsafe.user; if (u && u.username) lines.push("Клиент TG: @" + u.username);
+  const text = lines.join("\n");
+  const mgr = String(CFG.manager || "sky_export").replace(/^@/, "");
+  if (!CFG.managerIsBot) { openChat(`https://t.me/${mgr}?text=${encodeURIComponent(text)}`); return { mode: "chat", text }; }
+  return { mode: (await copyText(text)) ? "copied" : "manual", text, url: `https://t.me/${mgr}` };
+}
+function openChat(url) { if (TG) TG.openTelegramLink(url); else window.open(url, "_blank", "noopener"); }
+async function copyText(text) {
+  try { if (navigator.clipboard && await Promise.race([navigator.clipboard.writeText(text).then(() => true), new Promise(r => setTimeout(() => r(false), 1200))])) return true; } catch (e) {}
+  try { const t = el("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;opacity:0;top:0;left:0";
+    document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove(); return ok; } catch (e) { return false; }
+}
+function leadForm(title, summary) {
+  const box = el("div", "stack"); box.append(el("b", null, title));
+  const f = el("div", "form"), u = TG && TG.initDataUnsafe && TG.initDataUnsafe.user;
+  const n = el("label", null, "Ваше имя"); const ni = el("input"); ni.autocomplete = "name"; ni.value = u ? [u.first_name, u.last_name].filter(Boolean).join(" ") : ""; n.append(ni);
+  const p = el("label", null, "Телефон / WhatsApp"); const pi = el("input"); pi.type = "tel"; pi.inputMode = "tel"; pi.autocomplete = "tel"; pi.placeholder = "+7 ..."; p.append(pi);
+  f.append(n, p);
+  const go = el("button", "btn pri full", "Отправить менеджеру на подбор"); go.type = "button";
+  const out = el("div", "sent");
+  go.onclick = async () => {
+    const lines = [...summary(), CITY ? "Город: " + CITY : "", [ni.value, pi.value].filter(Boolean).join(", ")].filter(Boolean);
+    const r = await deliverLead(["Заявка SKY EXPORT (Mini App)", ...lines]);
+    const m = el("div", "msg"); m.append(el("span", "from", "Текст заявки"));
+    for (const line of lines) m.append(el("span", null, line));
+    m.append(el("time", null, new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })));
+    if (r.mode === "chat") { out.replaceChildren(el("p", "note", "Открыли чат с менеджером — нажмите «Отправить»."), m); return; }
+    const box2 = el("div", "okbox");
+    box2.append(el("b", null, r.mode === "copied" ? "✓ Заявка скопирована в буфер" : "Осталось отправить заявку в чат"));
+    const stepsOl = el("ol", "steps");
+    for (const t of [r.mode === "copied" ? "Нажмите «Открыть чат в Telegram»" : "Скопируйте заявку и откройте чат",
+      "Вставьте текст в поле сообщения и отправьте", "Подберём авто на Encar / в Китае и пришлём полный отчёт"]) stepsOl.append(el("li", null, t));
+    const open = el("button", "btn pri full", "Открыть чат в Telegram"); open.type = "button"; open.onclick = () => openChat(r.url);
+    const again = el("button", "btn sec full", "Скопировать ещё раз"); again.type = "button";
+    again.onclick = async () => { const ok = await copyText(r.text); again.textContent = ok ? "✓ Скопировано" : "Скопируйте текст ниже"; };
+    box2.append(stepsOl, open, again);
+    out.replaceChildren(box2, m); go.hidden = true;
+    box2.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+  box.append(f, go, out); return box;
+}
+
+/* ===== Детальная карточка машины ===== */
+let curCar = null;
+function gallery(c) {
+  const g = el("div", "gal"), s = el("div", "strip"), dots = el("div", "dots");
+  c.photos.forEach((p, i) => { s.append(photoEl(p, `${c.name}, фото ${i + 1}`, i ? null : c.pos)); dots.append(el("i", i ? "" : "on")); });
+  s.addEventListener("scroll", () => { const i = Math.round(s.scrollLeft / Math.max(1, s.clientWidth)); [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i)); }, { passive: true });
+  g.append(s); if (c.photos.length > 1) g.append(dots); return g;
+}
+function openCar(c) {
+  curCar = c;
+  const B = $("shb"); B.replaceChildren(gallery(c));
+  const sb = el("div", "sb gut");
+  const h = el("h2", null, c.name); h.id = "sh-name"; sb.append(h, el("div", "muted", c.trim));
+  if (SOLD.has(c.id)) sb.append(el("div", "age bad", "Этот лот уже выкуплен. Оставляйте заявку — подберём такой же на Encar или в Китае."));
+  const acts = el("div", "acts");
+  const fav = el("button", "btn sec sm", FAV.has(c.id) ? "♥ В избранном" : "♡ В избранное"); fav.type = "button";
+  fav.onclick = () => { toggleFav(c.id); fav.textContent = FAV.has(c.id) ? "♥ В избранном" : "♡ В избранное"; render(); };
+  const sh = el("button", "btn sec sm", "Поделиться"); sh.type = "button"; sh.onclick = () => share(c);
+  acts.append(fav, sh);
+  sb.append(acts);
+  if (c.feats && c.feats.length) {
+    const ul = el("ul", "feats");
+    for (const ft of c.feats) ul.append(el("li", null, ft));
+    sb.append(ul);
+  }
+  const dl = el("dl", "facts");
+  for (const [k, v] of [["Год", c.year], ["Пробег", kmLabel(c)], ["Двигатель", engLabel(c)], ["Коробка", c.gear], ["Привод", c.drive], ["Страна вывоза", c.from]])
+    if (v) { const d = el("div"); d.append(el("dt", null, k), el("dd", null, v)); dl.append(d); }
+  sb.append(dl);
+  if (isLg(c)) sb.append(el("div", "age good", "До 160 л.с. — утильсбор льготный (1 машина в год для личного пользования, без переплаты в миллион+)."));
+
+  const cityRow = el("label", "cityrow", "Куда доставить"), priceBox = el("div", "stack"), tlBox = el("div", "stack"), loanBox = el("div");
+  const drawPrice = () => {
+    const d = deliv(c), w = el("div", "brk");
+    const row = (k, v, note) => { const r = el("div", "r"); r.append(el("span", null, k), el("b", null, fmt(v) + " ₽")); if (note) r.append(el("small", null, note)); w.append(r); };
+    row("Под ключ " + inCity(c.city), d.base, `Авто, расходы ${c.from === "Корея" ? "в Корее (2 млн ₩ + паром)" : "в Китае"}, пошлина, утиль, брокер, ЭПТС и сопровождение`);
+    if (d.h && d.h.cost) row(`Автовоз ${d.h.from[0]} → ${d.h.dest[0]}`, d.h.cost, `≈ ${fmt(d.h.km)} км, в пути ~${d.h.days} дн.`);
+    else if (d.h) w.append(el("div", "r", "Выдача на стоянке брокера во Владивостоке — автовоз не нужен"));
+    const s = el("div", "sum"); s.append(el("span", null, (c.priceFrom ? "Итого от " : "Итого ") + (d.h ? inCity(d.h.dest[0]) : inCity(c.city))), plate(d.total, d.h ? d.h.dest[4] : region(c.city), true)); w.append(s);
+    priceBox.replaceChildren(w);
+  };
+  const drawTl = () => {
+    const t = timeline(c), ul = el("ol", "tl");
+    for (const [name, a, b] of t.st) { const li = el("li"); li.append(el("span", null, name), el("small", null, a === b ? `${a} дн.` : `${a}–${b} дн.`)); ul.append(li); }
+    const fin = el("li", "fin"); fin.append(el("b", null, `Выдача ${inCity(t.where)}`), el("small", null, `≈ ${arriveStr(t)}`)); ul.append(fin);
+    tlBox.replaceChildren(ul, el("p", "note", `Ориентир ${t.min}–${t.max} дней (паромы из Кореи ходят еженедельно). Возвратный депозит на подбор — 100 000 ₽.`));
+  };
+  const drawLoan = () => {
+    const box = el("div", "loan"), d = deliv(c);
+    const big = el("div", "big"), sub = el("div", "note");
+    const dIn = el("input"); dIn.type = "range"; dIn.min = 0; dIn.max = 80; dIn.step = 5; dIn.value = SET.loanDown;
+    const tIn = el("input"); tIn.type = "range"; tIn.min = 12; tIn.max = 84; tIn.step = 12; tIn.value = SET.loanTerm;
+    const dL = el("label", "range"), tL = el("label", "range"), dO = el("output"), tO = el("output");
+    dL.append("Взнос", dIn, dO); tL.append("Срок", tIn, tO);
+    const upd = () => { const down = +dIn.value, term = +tIn.value; dO.value = `${down}% · ${fmt(d.total * down / 100)} ₽`; tO.value = `${term} мес.`;
+      big.textContent = `≈ ${fmt(monthly(d.total, down, term, SET.loanRate))} ₽/мес`; sub.textContent = `При ставке ${dec(SET.loanRate)}% годовых (ориентир).`; };
+    dIn.oninput = upd; tIn.oninput = upd; upd();
+    box.append(big, dL, tL, sub); loanBox.replaceChildren(box);
+  };
+  cityRow.append(citySelect(true, () => { drawPrice(); drawTl(); drawLoan(); }));
+  sb.append(el("div", "h3", "Расчёт стоимости под ключ"), cityRow, priceBox, el("div", "h3", "Этапы и сроки доставки"), tlBox, el("div", "h3", "Ориентир по кредиту"), loanBox);
+  drawPrice(); drawTl(); drawLoan();
+  sb.append(leadForm("Заказать подбор и осмотр этого варианта", () => {
+    const d = deliv(c), t = timeline(c);
+    return [`Интересует: ${c.name} (${c.trim})`, `${c.year} г., ${kmLabel(c)}, ${engLabel(c)}, ${c.from}`,
+      `Под ключ ${inCity(c.city)}: ${fmt(d.base)} ₽`,
+      ...(d.h && d.h.cost ? [`С автовозом до ${d.h.dest[0]}: ${fmt(d.total)} ₽`] : []),
+      `Ориентир срока: ${t.min}–${t.max} дн. · Лот @${CFG.channel}/${c.post}`];
+  }));
+  const src = el("p", "src"); const a = el("a", null, `Пост #${c.post} в @${CFG.channel} ↗`); a.href = `https://t.me/${CFG.channel}/${c.post}`; a.target = "_blank"; a.rel = "noopener";
+  src.append(a, " · расчёт актуален на текущий курс. Точную цену зафиксируем при выезде осмотрщика."); sb.append(src);
+  B.append(sb);
+  $("sheet").scrollTop = 0; $("sheet").classList.add("on"); $("scrim").classList.add("on"); $("shx").focus();
+}
+function closeSheet() { $("sheet").classList.remove("on"); $("scrim").classList.remove("on"); if (curCar && location.hash === "#car-" + curCar.id) history.replaceState(null, "", "#catalog"); curCar = null; }
+$("shx").onclick = closeSheet; $("scrim").onclick = closeSheet;
+addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+async function share(c) {
+  const d = deliv(c), url = shareUrl(c), text = `${c.name}, ${c.year} г. — под ключ ${d.h ? inCity(d.h.dest[0]) : inCity(c.city)} ${fmt(d.total)} ₽:`;
+  if (TG) { TG.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`); return; }
+  if (navigator.share) { try { await navigator.share({ title: c.name, text, url }); return; } catch (e) {} }
+  try { await navigator.clipboard.writeText(text + " " + url); toast("Ссылка скопирована"); } catch (e) { toast(url); }
+}
+
+/* ===== Подбор ===== */
+const PSTEPS = [0,1200000,1500000,1800000,2200000,2800000,3500000,5000000,7000000];
+for (const v of PSTEPS) { $("p_from").append(Object.assign(el("option", null, v ? fmt(v) : "не важно"), { value: v })); $("p_to").append(Object.assign(el("option", null, v ? fmt(v) : "не важно"), { value: v })); }
+$("p_from").value = 1200000; $("p_to").value = 2200000;
+const PB = new Set();
+chipGroup($("p_body"), [["suv","Кроссовер"],["sedan","Седан"],["van","Минивэн"]], PB, false, () => renderPickMatch());
+$("p_city").append(citySelect(false, renderPickMatch));
+for (const id of ["p_from","p_to"]) $(id).addEventListener("change", renderPickMatch);
+function pickMatches() { const a = +$("p_from").value || 0, b = +$("p_to").value || Infinity;
+  return DATA.cars.filter(c => !SOLD.has(c.id) && deliv(c).total >= a && deliv(c).total <= b && (!PB.size || PB.has(c.body))); }
+const carsWord = n => n % 10 === 1 && n % 100 !== 11 ? "машина" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "машины" : "машин";
+function renderPickMatch() {
+  const m = pickMatches(), box = $("p_match");
+  box.replaceChildren(el("b", null, m.length ? `Уже есть в каталоге: ${m.length} ${carsWord(m.length)}` : "В готовом каталоге нет — подберём на Encar / в Китае"));
+  if (m.length) { const l = el("span", "muted", m.slice(0, 4).map(c => c.name).join(", ") + (m.length > 4 ? " и др." : "")); l.style.fontSize = "13.5px";
+    const go = el("button", "btn sec sm", "Показать эти лоты"); go.type = "button";
+    go.onclick = () => { F.body = PB.size === 1 ? [...PB][0] : "all"; bodyChips(); const b = +$("p_to").value; const i = steps.findIndex(s => s >= (b || Infinity)); budget.value = i < 0 ? steps.length - 1 : i; render(); location.hash = "catalog"; };
+    box.append(l, go); }
+}
+$("p_lead").append(leadForm("Отправить заявку на подбор", () => {
+  const a = +$("p_from").value, b = +$("p_to").value, body = [...PB].map(k => ({ suv: "кроссовер", sedan: "седан", van: "минивэн" }[k])).join(", ");
+  const bud = a || b ? `Бюджет: ${a ? "от " + fmt(a) + " " : ""}${b ? "до " + fmt(b) + " " : ""}₽` : "Бюджет: не важно";
+  return ["Запрос на подбор (Encar / Китай)", bud, body ? "Кузов: " + body : "",
+    $("p_fuel").value ? "Топливо: " + $("p_fuel").value : "",
+    $("p_drive").value ? "Привод: " + $("p_drive").value : "",
+    $("p_km").value ? "Пробег: " + $("p_km").value : "",
+    "Срок: " + $("p_when").value,
+    $("p_wish").value ? "Пожелания: " + $("p_wish").value : ""].filter(Boolean);
+}));
+
+/* ===== Избранное и сравнение ===== */
+function renderFav() {
+  const list = [...FAV].map(carById).filter(Boolean), box = $("favList");
+  if (!list.length) { box.replaceChildren(el("p", "empty", "Пока пусто. Нажмите ♡ на любой машине в каталоге.")); $("cmpOut").replaceChildren(); return; }
+  box.replaceChildren(...list.map(c => {
+    const wrap = el("div", "stack"); wrap.style.gap = "6px";
+    const cmp = el("label", "tog"); const ch = el("input"); ch.type = "checkbox"; ch.checked = CMP.has(c.id);
+    ch.onchange = () => { if (ch.checked && CMP.size >= 3) { ch.checked = false; toast("Можно сравнить до трёх машин"); return; }
+      ch.checked ? CMP.add(c.id) : CMP.delete(c.id); store.set("skyexport-cmp", [...CMP]); renderCmp(); };
+    cmp.append(ch, "Сравнить");
+    const cd = card(c); cd.querySelector(".heart").onclick = e => { e.stopPropagation(); toggleFav(c.id); renderFav(); render(); };
+    wrap.append(cd, cmp); return wrap; }));
+  renderCmp();
+}
+function renderCmp() {
+  const cs = [...CMP].map(carById).filter(c => c && FAV.has(c.id)), out = $("cmpOut");
+  if (cs.length < 2) { out.replaceChildren(...(cs.length ? [el("p", "note", "Отметьте ещё одну машину, чтобы сравнить рядом.")] : [])); return; }
+  const rows = [
+    ["", c => photoEl(c.photos[0], c.name, c.pos)],
+    ["Модель", c => c.name],
+    [CITY ? "Под ключ " + inCity(CITY) : "Под ключ (ВЛ)", c => fmt(deliv(c).total) + " ₽", c => deliv(c).total, "min"],
+    ["Платёж в месяц", c => "≈ " + fmt(monthly(deliv(c).total, SET.loanDown, SET.loanTerm, SET.loanRate)) + " ₽", c => deliv(c).total, "min"],
+    ["Срок доставки", c => "≈ " + arriveStr(timeline(c)), c => timeline(c).min, "min"],
+    ["Год", c => c.year, c => +c.year, "max"],
+    ["Пробег", c => kmLabel(c), c => c.km, "min"],
+    ["Двигатель", c => engLabel(c)], ["Коробка", c => c.gear || "—"], ["Привод", c => c.drive || "—"],
+    ["Утильсбор", c => isLg(c) ? "льготный ≤160 л.с." : "коммерческий"], ["Страна", c => c.from]
+  ];
+  const t = el("table", "cmpt"), tb = el("tbody");
+  for (const [name, val, num, best] of rows) {
+    const tr = el("tr"); tr.append(el("th", null, name));
+    const nums = num ? cs.map(num) : null, target = nums ? (best === "min" ? Math.min(...nums) : Math.max(...nums)) : null;
+    cs.forEach((c, i) => { const td = el("td"); const v = val(c); if (typeof v === "string") td.textContent = v; else td.append(v); if (nums && nums[i] === target && new Set(nums).size > 1) td.className = "best"; tr.append(td); });
+    tb.append(tr);
+  }
+  t.append(tb); const w = el("div", "cmpw"); w.append(t);
+  const n = el("p", "note", "Зелёным — лучший показатель в строке."); n.style.marginTop = "6px";
+  out.replaceChildren(el("div", "h3", "Сравнение"), w, n);
+}
+
+/* ===== Калькулятор (Корея / Китай / Япония) ===== */
+for (const g of GEO) $("o_city").append(Object.assign(el("option", null, g[0]), { value: g[0] }));
+$("o_city").value = CITY || "Владивосток";
+
+$("c_country").onclick = e => {
+  const b = e.target.closest("button[data-c]"); if (!b) return;
+  calcCountry = b.dataset.c;
+  for (const x of $("c_country").children) x.setAttribute("aria-pressed", x === b);
+  if (calcCountry === "korea") { $("o_price_lbl").textContent = "Цена в Корее, ₩"; $("o_price").value = "25 000 000"; $("o_url").placeholder = "https://www.encar.com/…"; }
+  else if (calcCountry === "china") { $("o_price_lbl").textContent = "Цена в Китае, ¥"; $("o_price").value = "100 000"; $("o_url").placeholder = "https://www.che168.com/…"; }
+  else { $("o_price_lbl").textContent = "Цена на аукционе, ¥"; $("o_price").value = "2 000 000"; $("o_url").placeholder = "Аукционный лот…"; }
+  renderOwn();
+};
+$("c_age").onclick = e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  calcAge = b.dataset.a;
+  for (const x of $("c_age").children) x.setAttribute("aria-pressed", x === b);
+  renderOwn();
+};
+$("c_eng").onclick = e => {
+  const b = e.target.closest("button[data-e]"); if (!b) return;
+  calcEng = b.dataset.e;
+  for (const x of $("c_eng").children) x.setAttribute("aria-pressed", x === b);
+  renderOwn();
+};
+$("o_price").addEventListener("input", e => {
+  const d = e.target.value.replace(/\D/g, "").slice(0, 11);
+  e.target.value = d ? Number(d).toLocaleString("ru-RU") : "";
+  renderOwn();
+});
+
+let ownLead;
+function renderOwn() {
+  const price = parseFloat(String($("o_price").value).replace(/\s/g, "")) || 0;
+  const cc = Number($("o_cc").value) || 0;
+  const hp = Number($("o_hp").value) || 0;
+  const made = $("o_date").value || "2022-09";
+  const city = $("o_city").value || "Владивосток";
+
+  $("calcRatesLine").textContent = `Курс инвойса: 1000 ₩ = ${dec(SET.krRate)} ₽ · 100 ¥ = ${dec(SET.jpRate)} ₽ · ЦБ € = ${dec(LIVE_RATES.eur.toFixed(2))} ₽, ¥ = ${dec(LIVE_RATES.cny.toFixed(2))} ₽` + (rateNote ? ` (обновлено ${rateNote})` : "");
+
+  const out = $("ownOut");
+  if (!price || !cc || !hp) { out.replaceChildren(el("p", "empty", "Заполните цену, объём и мощность для расчёта.")); return; }
+
+  const r = calcSkyOwn(price, cc, hp, made, city);
+  if (!ownLead) ownLead = leadForm("Отправить расчёт менеджеру", () => {
+    const p2 = parseFloat(String($("o_price").value).replace(/\s/g, "")) || 0;
+    const cc2 = Number($("o_cc").value) || 0, hp2 = Number($("o_hp").value) || 0, m2 = $("o_date").value;
+    const rr = calcSkyOwn(p2, cc2, hp2, m2, $("o_city").value);
+    return [`Расчёт (${calcCountry}): ${$("o_url").value || "ссылка не указана"}`,
+      `Цена ${fmt(p2)} ${rr.curSym}, выпуск ${m2}, ${fmt(cc2)} см³, ${hp2} л.с.`,
+      `Итого под ключ (${rr.city[0]}): ${fmt(rr.total)} ₽`];
+  });
+
+  const w = el("div", "brk");
+  for (const [k, v, note, hot] of r.rows) {
+    const row = el("div", "r" + (hot ? " hot" : ""));
+    row.append(el("span", null, k), el("b", null, fmt(v) + " ₽"));
+    if (note) row.append(el("small", null, note));
+    w.append(row);
+  }
+  const s = el("div", "sum"); s.append(el("span", null, "Итого под ключ, " + r.city[0]), plate(r.total, r.city[4], true)); w.append(s);
+
+  const info = el("div", "panel", "");
+  info.innerHTML = `<span class="note" style="font-size:12.5px"><b>Почему курс инвойса отличается от курса ЦБ?</b> По курсу ЦБ нельзя купить валюту и отправить её за границу — банки и платёжные агенты закладывают реальную стоимость перевода. В расчёте указан фактический курс на сегодня.</span>`;
+
+  out.replaceChildren(el("div", "age " + r.age.tone, r.age.text), w, info, ownLead);
+}
+for (const id of ["o_url","o_date","o_cc","o_hp","o_city"]) $(id).addEventListener("input", renderOwn);
+
+/* ===== Кейсы и Сделка ===== */
+let caseCity = "";
+function renderCases() {
+  const cities = [...new Set(DATA.cases.map(x => x.city))];
+  $("caseCity").replaceChildren(...["", ...cities].map(k => { const b = el("button", "chip", k || "Все города"); b.type = "button"; b.setAttribute("aria-pressed", k === caseCity);
+    b.onclick = () => { caseCity = k; renderCases(); }; return b; }));
+  $("caseList").replaceChildren(...DATA.cases.filter(x => !caseCity || x.city === caseCity).map(x => {
+    const r = el("div", "case");
+    const left = el("div");
+    left.append(el("b", null, x.title), el("div", null, ""));
+    const sp = el("span", null, `${x.sub} · ${x.city} `);
+    const lk = el("a", null, `пост #${x.post} ↗`); lk.href = `https://t.me/${CFG.channel}/${x.post}`; lk.target = "_blank"; lk.rel = "noopener";
+    sp.append(lk); left.append(sp);
+    r.append(left);
+    if (x.price) r.append(plate(x.price, region(x.city)));
+    else r.append(el("span", "tag warn", x.note || "под заказ"));
+    return r;
+  }));
+}
+
+/* ===== Кабинет партнёра / Генератор Авито и Дром ===== */
+function buildAdText(c) {
+  const d = deliv(c), t = timeline(c), mgr = String(CFG.manager || "sky_export").replace(/^@/, "");
+  const botLink = CFG.botApp ? `https://t.me/${CFG.botApp}?startapp=${c.id}` : `https://t.me/${mgr}`;
+  const priceStr = (c.priceFrom ? "от " : "") + fmt(d.base) + " ₽";
+  const lgLine = isLg(c) ? "✅ Льготный утильсбор (до 160 л.с.) — без коммерческой доплаты!\n" : "";
+  const feats = (c.feats || []).map(f => `• ${f}`).join("\n");
+  return `${c.name}, ${c.year} г. — ${priceStr} под ключ во Владивостоке!
+${c.from === "Корея" ? "🇰🇷 Экспорт из Южной Кореи (площадка Encar)" : "🇨🇳 Прямой экспорт из Китая"}
+
+Характеристики:
+• Год выпуска: ${c.year}
+• Пробег: ${kmLabel(c)} (подтверждён документально)
+• Двигатель: ${engLabel(c)}
+• Коробка: ${c.gear || "автомат"} · Привод: ${c.drive || "—"}
+
+Преимущества этого авто:
+${lgLine}${feats}
+
+Почему выгодно заказать с нами:
+— Итоговая честная цена ${priceStr} во Владивостоке (уже включены расходы по стране вывоза, паром, пошлина, утильсбор, брокер, лаборатория и ЭПТС).
+— Официальный договор. Депозит 100 000 ₽ возвратный на 100% до первого выездного осмотра!
+— Подробный фото- и видеоотчёт толщиномером до бронирования.
+— Срок доставки во Владивосток: ~${t.min}–${t.max} дней. Отправим автовозом в любой город РФ.
+
+📲 Напишите в наш Telegram-бот ${botLink} — скину полный отчёт с ${c.from === "Корея" ? "Encar" : "осмотра"}, просчитаю доставку до вашего города и подберу ещё 3–5 вариантов под ваш бюджет!`;
+}
+
+function renderSet() {
+  const f = $("setForm"); f.replaceChildren();
+  for (const [k, lbl, step] of SET_FIELDS) {
+    const l = el("label", null, lbl); const i = el("input"); i.type = "number"; i.step = step; i.min = 0; i.value = SET[k]; i.inputMode = "decimal"; i.id = "set_" + k;
+    i.oninput = () => { const v = parseFloat(i.value); if (!isNaN(v)) { SET[k] = v; store.set(LS, SET); refreshAll(); } };
+    l.htmlFor = i.id; l.append(i); f.append(l);
+  }
+}
+$("setReset").onclick = () => { SET = { ...DEFAULT_SET }; store.set(LS, {}); renderSet(); renderAdmin(); refreshAll(); toast("Ставки сброшены"); };
+
+const admLine = () => `В каталоге ${DATA.cars.length} лотов из @${CFG.channel}, продано: ${SOLD.size}.`;
+function renderAdmin() {
+  $("admBot").value = CFG.manager;
+  $("admMarkup").value = SET.partnerMarkup;
+  $("admIsDm").checked = !CFG.managerIsBot;
+  $("admIsDm").onchange = () => {
+    CFG.managerIsBot = !$("admIsDm").checked;
+    store.set("sky-isbot", CFG.managerIsBot);
+  };
+  $("admBot").oninput = () => {
+    CFG.manager = $("admBot").value.trim().replace(/^@/, "") || "sky_export";
+    store.set("sky-bot", CFG.manager);
+    render(); renderAdOut();
+  };
+  $("admMarkup").oninput = () => {
+    const v = parseInt($("admMarkup").value, 10);
+    if (!isNaN(v) && v >= 0) { SET.partnerMarkup = v; store.set(LS, SET); refreshAll(); renderAdOut(); }
+  };
+  $("markupPresets").onclick = e => {
+    const b = e.target.closest("button[data-m]"); if (!b) return;
+    SET.partnerMarkup = Number(b.dataset.m); $("admMarkup").value = SET.partnerMarkup;
+    store.set(LS, SET); refreshAll(); renderAdOut();
+    toast(`Наценка установлена: ${fmt(SET.partnerMarkup)} ₽`);
+  };
+  $("copyClientLink").onclick = async () => {
+    const base = location.href.split("#")[0].split("?")[0];
+    const dm = !CFG.managerIsBot ? "&dm=1" : "";
+    const url = `${base}?bot=${encodeURIComponent(CFG.manager)}&markup=${SET.partnerMarkup}${dm}&client=1`;
+    await copyText(url);
+    toast("Ссылка для @BotFather скопирована!");
+  };
+
+  const sel = $("adCarSel");
+  if (!sel.options.length) {
+    for (const c of DATA.cars) {
+      const o = el("option", null, `${c.name} (${c.year}, ${isLg(c) ? "≤160 л.с." : ">160 л.с."})`);
+      o.value = c.id; sel.append(o);
+    }
+    sel.onchange = renderAdOut;
+  }
+  renderAdOut();
+  $("adCopyBtn").onclick = async () => { await copyText($("adOut").textContent); toast("Объявление скопировано для Авито / Дрома!"); };
+
+  $("admCat").textContent = admLine();
+  $("soldList").replaceChildren(...DATA.cars.map(c => {
+    const r = el("label", "sold-row");
+    const s = el("span", null, `${c.name} · ${fmt(carBasePrice(c))} ₽`);
+    const ch = el("input"); ch.type = "checkbox"; ch.checked = SOLD.has(c.id);
+    ch.style.cssText = "width:20px;height:20px;accent-color:var(--fill)";
+    ch.onchange = () => { ch.checked ? SOLD.add(c.id) : SOLD.delete(c.id); store.set("skyexport-sold", [...SOLD]); render(); $("admCat").textContent = admLine(); };
+    const right = el("span"); right.append(el("span", "muted", "продано "), ch);
+    r.append(s, right); return r;
+  }));
+}
+function renderAdOut() {
+  const c = carById($("adCarSel").value) || DATA.cars[0];
+  if (c) $("adOut").textContent = buildAdText(c);
+}
+
+function refreshAll() { render(); renderOwn(); if (!$("v-fav").hidden) renderFav(); if (!$("v-pick").hidden) renderPickMatch(); }
+$("cityRow").append(citySelect(true));
+$("catNote").textContent = `Актуальные предложения и кейсы из канала @${CFG.channel}. Курс оплаты Корея: 1000 ₩ = ${dec(SET.krRate)} ₽ · Расходы по Корее: 2 000 000 ₩ · Оформление во Владивостоке: 100 000 ₽.`;
+
+renderSet(); render(); renderCases(); renderOwn(); favBadge(); fetchLiveRates();
+const startCar = (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || QS.get("car");
+show(startCar && carById(startCar) ? "car-" + startCar : location.hash.slice(1));
+</script>
+</body>
+</html>
